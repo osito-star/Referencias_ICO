@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Portal Alumno</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body class="bg-light">
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+
+        <div class="col-md-2">
+
+            <!-- USUARIO -->
+
+            <div class="card shadow mb-4">
+
+                <div class="card-body text-center">
+
+                    <h4>
+
+                        👤 Usuario
+
+                    </h4>
+
+                    <h5 id="nombreUsuario">
+
+                        Alumno
+
+                    </h5>
+
+                    <span class="badge bg-success">
+
+                        Alumno
+
+                    </span>
+
+                    <div class="mt-3">
+
+                        <a
+                            href="login.html"
+                            class="btn btn-danger"
+                        >
+
+                            Cerrar sesión
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MENU -->
+
+            <div class="list-group shadow">
+
+                <button
+                    class="list-group-item list-group-item-action active"
+                    onclick="cargarReferencias()"
+                >
+
+                    Referencias
+
+                </button>
+
+
+
+                <button
+                    class="list-group-item list-group-item-action"
+                    onclick="mostrarAreas()"
+                >
+
+                    Buscar por Áreas
+
+                </button>
+
+
+
+                <button
+                    class="list-group-item list-group-item-action"
+                    onclick="mostrarMaterias()"
+                >
+
+                    Buscar por Materias
+
+                </button>
+
+
+
+                <button
+                    class="list-group-item list-group-item-action"
+                    onclick="mostrarTemas()"
+                >
+
+                    Buscar por Temas
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CONTENIDO -->
+
+        <div class="col-md-10">
+
+            <h1 class="mb-4">
+
+                Portal Alumno
+
+            </h1>
+
+
+
+            <!-- REFERENCIA GENERADA -->
+
+            <div class="card shadow p-4 mb-4">
+
+                <h4>
+
+                    Referencia Generada
+
+                </h4>
+
+
+
+                <div class="row mt-3">
+
+                    <div class="col-md-3">
+
+                        <select
+                            id="formato"
+                            class="form-select"
+                        >
+
+                            <option value="APA">
+
+                                APA
+
+                            </option>
+
+                            <option value="IEEE">
+
+                                IEEE
+
+                            </option>
+
+                            <option value="ACM">
+
+                                ACM
+
+                            </option>
+
+                            <option value="Chicago">
+
+                                Chicago
+
+                            </option>
+
+                            <option value="Harvard">
+
+                                Harvard
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <textarea
+                    id="referenciaGenerada"
+                    class="form-control mt-3"
+                    rows="5"
+                    readonly
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- BUSCADOR -->
+
+            <div class="row mb-4">
+
+                <div class="col-md-4">
+
+                    <input
+                        type="text"
+                        id="busqueda"
+                        placeholder="Buscar"
+                        class="form-control"
+                    >
+
+                </div>
+
+
+
+                <div class="col-md-2">
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="buscarReferencias()"
+                    >
+
+                        Buscar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TABLA -->
+
+            <div class="card shadow p-4">
+
+                <table class="table table-bordered table-hover">
+
+                    <tbody id="tabla">
+
+                        <tr class="table-dark">
+
+                            <th>ID</th>
+                            <th>Autor</th>
+                            <th>Título</th>
+                            <th>Área</th>
+                            <th>Materia</th>
+                            <th>Tema</th>
+                            <th>Año</th>
+                            <th>Tipo</th>
+                            <th>País</th>
+                            <th>Editorial</th>
+                            <th>URL</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="alumno.js"></script>
+
+</body>
+
+</html>
